@@ -1,0 +1,162 @@
+// User Types
+export interface User {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: UserRole;
+  phone?: string;
+  avatar?: string;
+  createdAt: string;
+  isActive: boolean;
+}
+
+export type UserRole = 'admin' | 'landlord' | 'tenant';
+
+// Property Types
+export interface Property {
+  id: string;
+  _id?: string;
+  title: string;
+  description: string;
+  address: {
+    street: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+  };
+  price: number;
+  bedrooms: number;
+  bathrooms: number;
+  area: number;
+  amenities: string[];
+  images: string[];
+  availabilityCalendar: AvailabilityDate[];
+  landlordId: string;
+  landlordName: string;
+  createdAt: string;
+  updatedAt: string;
+  status: PropertyStatus;
+  reviews: Review[];
+  averageRating: number;
+}
+
+export type PropertyStatus = 'available' | 'booked' | 'maintenance' | 'pending' | 'rejected';
+
+export interface AvailabilityDate {
+  date: string;
+  isAvailable: boolean;
+}
+
+// Booking Types
+export interface Booking {
+  id: string;
+  _id: string;  // MongoDB ID
+  propertyId: string | Property;
+  propertyTitle?: string;
+  propertyImage?: string;
+  propertyLocation?: string;
+  tenantId: string;
+  tenantName: string;
+  tenantPhone?: string;
+  landlordId: string | User;
+  startDate: string;
+  endDate: string;
+  totalPrice: number;
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  createdAt: string;
+  numberOfGuests?: number;
+  specialRequests?: string;
+}
+
+export type BookingStatus = 'pending_confirmation' | 'confirmed' | 'payment_pending' | 'paid' | 'cancelled' | 'completed';
+export type PaymentStatus = 'pending' | 'paid' | 'refunded' | 'failed';
+
+// Review Types
+export interface Review {
+  id: string;
+  propertyId: string;
+  tenantId: string;
+  tenantName: string;
+  tenantAvatar?: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
+// Payment Types
+export interface Payment {
+  id: string;
+  bookingId: string;
+  propertyId: string;
+  tenantId: string;
+  landlordId: string;
+  amount: number;
+  currency: string;
+  method: PaymentMethod;
+  status: PaymentStatus;
+  transactionId?: string;
+  receipt?: string;
+  createdAt: string;
+}
+
+export type PaymentMethod = 'chapa' | 'telebirr' | 'card' | 'bank';
+
+// Dashboard Types
+export interface DashboardStats {
+  totalBookings: number;
+  totalRevenue: number;
+  totalProperties: number;
+  activeListings: number;
+  pendingBookings: number;
+  completedBookings: number;
+  recentBookings: Booking[];
+  recentReviews: Review[];
+  bookingsByMonth: { month: string; count: number }[];
+  revenueByMonth: { month: string; amount: number }[];
+}
+
+export interface DashboardResponse {
+  status: 'success' | 'error';
+  data: {
+    overview: {
+      totalProperties: number;
+      activeListings: number;
+      pendingBookings: number;
+      totalBookings: number;
+      totalRevenue: number;
+      monthlyRevenue: number;
+      averageRating: number;
+      occupancyRate: number;
+      completedBookings: number;
+    };
+    recentBookings: Booking[];
+    upcomingBookings: Booking[];
+  };
+}
+
+// Auth Types
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  avatar?: string;
+  phone?: string;
+}
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+export interface RegisterData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  phone?: string;
+}
